@@ -1,4 +1,4 @@
-# ExamEstudianteMvc
+# EstudianteMvc
 
 Aplicación web desarrollada con **ASP.NET Core MVC** para la gestión de estudiantes.
 Permite registrar, consultar, editar y eliminar estudiantes utilizando conexión directa a **SQL Server**.
