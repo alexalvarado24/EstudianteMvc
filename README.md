@@ -1,4 +1,4 @@
-# EstudianteMvc
+# ExamEstudianteMvc
 
 Aplicación web desarrollada con **ASP.NET Core MVC** para la gestión de estudiantes.
 Permite registrar, consultar, editar y eliminar estudiantes utilizando conexión directa a **SQL Server**.
@@ -40,6 +40,7 @@ ExamEstudianteMvc
 │
 ├── Models
 │   └── Estudiante.cs
+|   └── ProgramacionCurso.cs
 │
 ├── Data
 │   └── Conexion.cs
@@ -51,7 +52,12 @@ ExamEstudianteMvc
 │   │   ├── Edit.cshtml
 │   │   ├── Details.cshtml
 │   │   └── Delete.cshtml
-│   │
+│   ├── ProgramarCurso
+│   │   ├── Index.cshtml
+│   │   ├── Create.cshtml
+│   │   ├── Edit.cshtml
+│   │   ├── Details.cshtml
+│   │   └── Delete.cshtml
 │   └── Home
 │       └── Index.cshtml
 │
@@ -84,6 +90,32 @@ Esto significa que el registro **no se borra**, solo se oculta del listado princ
 
 ---
 
+## Base de Datos
+
+Tabla principal utilizada:
+
+```
+Estuduiante
+```
+
+Campos principales:
+
+* Idestudiante
+* Carnet
+* Nombre
+* Email
+* Telefono
+* Fecha_nacimiento
+* Carrera_estudiante
+* Direccion
+* Ciudad
+* Departamento
+* Activo
+* Cuota_asignada
+* Materias_ganadas
+
+---
+
 ## Instalación
 
 1. Clonar el repositorio o descargar el proyecto.
@@ -112,8 +144,8 @@ https://localhost:xxxx
 
 ---
 
-## Autoria
+## Autor
 
-Proyecto desarrollado como práctica de clases sobre**ASP.NET Core MVC** para gestión de estudiantes.
+Proyecto desarrollado como práctica de **ASP.NET Core MVC** para gestión de estudiantes.
 
 ---
