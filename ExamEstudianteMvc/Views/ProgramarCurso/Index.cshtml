@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ExamEstudianteMvc.Models.ProgramacionCursos>
+
+@{
+    ViewData["Title"] = "Programación de Cursos";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nuevo Curso</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Código Curso</th>
+            <th>Nombre Curso</th>
+            <th>Profesor Asignado</th>
+            <th>Edificio</th>
+            <th>Número Aula</th>
+            <th>Capacidad Máxima</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var curso in Model)
+        {
+            <tr>
+                <td>@curso.Codigo_curso</td>
+                <td>@curso.Nombre_curso</td>
+                <td>@curso.Profesor_asignado</td>
+                <td>@curso.Edificio_asignado</td>
+                <td>@curso.Numero_aula</td>
+                <td>@curso.Capacidad_maxima</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@curso.Idprogramacioncursos" class="btn btn-info btn-sm">Ver</a>
+                    <a asp-action="Edit" asp-route-id="@curso.Idprogramacioncursos" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@curso.Idprogramacioncursos" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

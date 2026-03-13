@@ -1,0 +1,75 @@
+﻿@model ExamEstudianteMvc.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Detalle del Estudiante";
+}
+
+<div class="container mt-4">
+    <h2>Detalle del Estudiante</h2>
+    <hr />
+
+    <div class="card">
+        <div class="card-header @(Model.Activo ? "bg-success text-white" : "bg-secondary text-white")">
+            <h4>@Model.Nombre</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">ID:</dt>
+                <dd class="col-sm-9">@Model.Idestudiante</dd>
+
+                <dt class="col-sm-3">Carnet:</dt>
+                <dd class="col-sm-9">@Model.Carnet</dd>
+
+                <dt class="col-sm-3">Nombre:</dt>
+                <dd class="col-sm-9">@Model.Nombre</dd>
+
+                <dt class="col-sm-3">Email:</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Teléfono:</dt>
+                <dd class="col-sm-9">@Model.Telefono</dd>
+
+                <dt class="col-sm-3">Fecha de Nacimiento:</dt>
+                <dd class="col-sm-9">@Model.Fecha_nacimiento.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3">Carrera:</dt>
+                <dd class="col-sm-9">@Model.Carrera_estudiante</dd>
+
+                <dt class="col-sm-3">Dirección:</dt>
+                <dd class="col-sm-9">@Model.Direccion</dd>
+
+                <dt class="col-sm-3">Ciudad:</dt>
+                <dd class="col-sm-9">@Model.Ciudad</dd>
+
+                <dt class="col-sm-3">Departamento:</dt>
+                <dd class="col-sm-9">@Model.Departamento</dd>
+
+                <dt class="col-sm-3">Estado:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Cuota Asignada:</dt>
+                <dd class="col-sm-9">$@Model.Cuota_asignada.ToString("N2")</dd>
+
+                <dt class="col-sm-3">Materias Ganadas:</dt>
+                <dd class="col-sm-9">@Model.Materias_ganadas</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.Idestudiante" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a asp-action="Index" asp-route-filtro="activos" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+</div>

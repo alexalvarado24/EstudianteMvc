@@ -1,0 +1,49 @@
+﻿@model ExamEstudianteMvc.Models.ProgramacionCursos
+
+@{
+    ViewData["Title"] = "Editar Curso";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Idprogramacioncursos" />
+    <div class="form-group">
+        <label asp-for="Codigo_curso"></label>
+        <input asp-for="Codigo_curso" class="form-control" />
+        <span asp-validation-for="Codigo_curso" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Nombre_curso"></label>
+        <input asp-for="Nombre_curso" class="form-control" />
+        <span asp-validation-for="Nombre_curso" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Profesor_asignado"></label>
+        <input asp-for="Profesor_asignado" class="form-control" />
+        <span asp-validation-for="Profesor_asignado" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Edificio_asignado"></label>
+        <input asp-for="Edificio_asignado" class="form-control" />
+        <span asp-validation-for="Edificio_asignado" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Numero_aula"></label>
+        <input asp-for="Numero_aula" class="form-control" type="number" />
+        <span asp-validation-for="Numero_aula" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Capacidad_maxima"></label>
+        <input asp-for="Capacidad_maxima" class="form-control" type="number" />
+        <span asp-validation-for="Capacidad_maxima" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

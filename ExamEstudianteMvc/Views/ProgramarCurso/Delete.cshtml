@@ -1,0 +1,28 @@
+﻿@model ExamEstudianteMvc.Models.ProgramacionCursos
+
+@{
+    ViewData["Title"] = "Eliminar Curso";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>¿Está seguro de eliminar este curso?</h4>
+
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-3">Código Curso</dt>
+        <dd class="col-sm-9">@Model.Codigo_curso</dd>
+
+        <dt class="col-sm-3">Nombre Curso</dt>
+        <dd class="col-sm-9">@Model.Nombre_curso</dd>
+
+        <dt class="col-sm-3">Profesor Asignado</dt>
+        <dd class="col-sm-9">@Model.Profesor_asignado</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Idprogramacioncursos" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

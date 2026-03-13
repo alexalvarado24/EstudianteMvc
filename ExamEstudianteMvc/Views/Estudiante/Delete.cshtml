@@ -1,0 +1,23 @@
+﻿@model ExamEstudianteMvc.Models.Estudiante
+
+<div class="container mt-4">
+    <h2>Eliminar</h2>
+    <h4>¿Seguro que deseas eliminar este registro?</h4>
+
+    <hr />
+    <div class="card p-3">
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+
+            <dt class="col-sm-3">Carnet</dt>
+            <dd class="col-sm-9">@Model.Carnet</dd>
+        </dl>
+
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Idestudiante" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

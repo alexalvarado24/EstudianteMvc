@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center">
+                <h1 class="display-4">Examen Practico</h1>
+              
+                <hr class="my-4">
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Gestión de Estudiantes</h5>
+                            <p class="card-text">Administra la información personal, académica y estado de los estudiantes.</p>
+                            <a asp-controller="Estudiante" asp-action="Index" class="btn btn-primary">Ir a Estudiantes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Programación de Cursos</h5>
+                            <p class="card-text">Gestiona la asignación de cursos, profesores, aulas y capacidades.</p>
+                            <a asp-controller="ProgramarCurso" asp-action="Index" class="btn btn-primary">Ir a Cursos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

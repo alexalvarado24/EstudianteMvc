@@ -1,0 +1,45 @@
+﻿@model ExamEstudianteMvc.Models.ProgramacionCursos
+
+@{
+    ViewData["Title"] = "Detalles del Curso";
+}
+
+<div class="container mt-4">
+    <h2>Detalles del Curso</h2>
+    <hr />
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>@Model.Nombre_curso</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Código Curso:</dt>
+                <dd class="col-sm-9">@Model.Codigo_curso</dd>
+
+                <dt class="col-sm-3">Nombre Curso:</dt>
+                <dd class="col-sm-9">@Model.Nombre_curso</dd>
+
+                <dt class="col-sm-3">Profesor Asignado:</dt>
+                <dd class="col-sm-9">@Model.Profesor_asignado</dd>
+
+                <dt class="col-sm-3">Edificio:</dt>
+                <dd class="col-sm-9">@Model.Edificio_asignado</dd>
+
+                <dt class="col-sm-3">Número Aula:</dt>
+                <dd class="col-sm-9">@Model.Numero_aula</dd>
+
+                <dt class="col-sm-3">Capacidad Máxima:</dt>
+                <dd class="col-sm-9">@Model.Capacidad_maxima</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.Idprogramacioncursos" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+</div>

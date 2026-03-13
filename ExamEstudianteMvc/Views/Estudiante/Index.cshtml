@@ -1,0 +1,83 @@
+﻿@model IEnumerable<ExamEstudianteMvc.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<div class="container mt-4">
+    <h1>Estudiantes</h1>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <a asp-action="Create" class="btn btn-primary">
+                Agregar nuevo
+            </a>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="btn-group" role="group">
+                <a asp-action="Index" asp-route-filtro="activos"
+                   class="btn @(ViewBag.FiltroActual == "activos" ? "btn-success" : "btn-outline-success")">
+                    Activos
+                </a>
+                <a asp-action="Index" asp-route-filtro="inactivos"
+                   class="btn @(ViewBag.FiltroActual == "inactivos" ? "btn-warning" : "btn-outline-warning")">
+                    Inactivos
+                </a>
+                <a asp-action="Index" asp-route-filtro="todos"
+                   class="btn @(ViewBag.FiltroActual == "todos" ? "btn-info" : "btn-outline-info")">
+                    Todos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Carnet</th>
+                <th>Fecha Nacimiento</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.Activo ? "" : "table-secondary")">
+                    <td>@item.Idestudiante</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Carnet</td>
+                    <td>@item.Fecha_nacimiento.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (item.Activo)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactivo</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Idestudiante" class="btn btn-info btn-sm">Ver</a>
+                        <a asp-action="Edit" asp-route-id="@item.Idestudiante" class="btn btn-warning btn-sm">Editar</a>
+                        @if (item.Activo)
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Idestudiante" class="btn btn-danger btn-sm">Eliminar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No hay estudiantes @(ViewBag.FiltroActual == "activos" ? "activos" :
+                    ViewBag.FiltroActual == "inactivos" ? "inactivos" : "") para mostrar.
+    </div>
+        }
+</div>
