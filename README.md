@@ -91,7 +91,7 @@ Esto significa que el registro **no se borra**, solo se oculta del listado princ
 2. Configurar la cadena de conexión en:
 
 ```
-Data/Conexion.cs
+appsettings.json
 ```
 
 Ejemplo:
